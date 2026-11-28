@@ -17,11 +17,13 @@ let panelAheadPrompt = new Array("It looks like there's a light out up ahead.", 
 let panelRightPrompt = new Array("Nothing over here.", "I should keep looking");
 
 let brokenLightPrompt = new Array("You've arrived at the broken lightbulb.", "Instructions", "Puzzle");
+let finishedPanelPrompt = new Array("You fixed the panel.")
 
+let emptyPrompt = new Array("");
 
 
 // current prompt and current line
-let promptsArray = new Array(introPrompt, panelPrompt, leavePrompt, talkPrompt, panelLeftPrompt, panelAheadPrompt, panelRightPrompt, brokenLightPrompt);
+let promptsArray = new Array(introPrompt, panelPrompt, leavePrompt, talkPrompt, panelLeftPrompt, panelAheadPrompt, panelRightPrompt, brokenLightPrompt, finishedPanelPrompt, emptyPrompt);
 let current_prompt = promptsArray[0];
 let current_line = 0;
 
@@ -74,7 +76,7 @@ export function startMaintenanceRoute(introElements) {
             current_line++
         }
         else if (current_line == current_prompt.length && current_prompt == introPrompt) { // calls the path buttons at the end of the passenger intro script
-            addNewOption("Fix Broken Panel", "panel-BTN", 1, PanelPuzzle);
+            addNewOption("Fix Broken Panel", "panel-BTN", 1, startPanelPuzzle);
             addNewOption("Leave Room", "leave-room-BTN", 2, LeaveRoom);
             addNewOption("Talk to other Maintenance Worker", "talk-BTN", 3, TalkToOther);
 
@@ -139,11 +141,83 @@ function hideBTN(btnID){
     btn.style.display = "none";
 }
 
+let panelSolved = false;
+
+function startPanelPuzzle(){
+    hidePathButtons();
+    addNewOption("Start Puzzle", "start-panel-puzzle", 9, PanelPuzzle);
+
+}
 
 // attached to: panel btn
 function PanelPuzzle() {
     console.log("you chose the panel puzzle");
     hidePathButtons(); // hides other buttons
+    //nextBTN.style.display = "none";
+
+    const symbols = ["⚡", "⚙️", "🔋", "🔧"];
+    const targetSymbol = "⚡";
+    let dialStates = [1, 2, 3];
+
+    let puzzleBox = document.createElement("div");
+    puzzleBox.id = "panel-puzzle-box";
+    
+    let goalText = document.createElement("p");
+    goalText.textContent = `Align all 3 circuits to [${targetSymbol}] to restore auxiliary power!`;
+    puzzleBox.appendChild(goalText);
+
+    let dialsRow = document.createElement("div");
+    
+    for (let i = 0; i < 3; i++){
+        let dialBTN = document.createElement("button");
+        dialBTN.textContent = symbols[dialStates[i]];
+        
+        dialBTN.addEventListener("click", function(){
+            if (panelSolved) return;
+
+            dialStates[i] = (dialStates[i] + 1) % symbols.length;
+            let currentSymbol = symbols[dialStates[i]];
+            dialBTN.textContent = currentSymbol;
+
+            if (currentSymbol === targetSymbol){
+                dialBTN.style.borderColor = "#22c55e"
+                dialBTN.style.background = "#14532d";
+            }
+            else{
+                dialBTN.style.borderColor = "#64748b"
+                dialBTN.style.background = "#1e293b"
+            }
+
+            checkAlignment();
+        });
+
+        dialsRow.appendChild(dialBTN);
+    }
+    puzzleBox.appendChild(dialsRow);
+
+    bg.appendChild(puzzleBox);
+
+    function checkAlignment(){
+        let allMatched = true;
+        for (let i=0; i<dialStates.length; i++){
+            if (symbols[dialStates[i]] !== targetSymbol){
+                allMatched = false;
+            }
+        }
+
+        if (allMatched){
+            panelSolved = true;
+            puzzleBox.remove();
+            nextBTN.style.display = "fixed";
+            panelSuccess()
+        }
+
+    }
+
+    function panelSuccess(){
+        Narration("The panel clicks into place.")
+        addNewOption("Go to next room", 'leave-btn', 8)
+    }
 }
 
 // attached to: leave room btn
