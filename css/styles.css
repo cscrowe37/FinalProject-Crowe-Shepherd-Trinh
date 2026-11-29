@@ -69,6 +69,13 @@ p{
     display: non !important;
 }
 
+#captain-choices {
+    text-align: center;
+}
+
+#captain-choices button {
+    margin: 5px;
+}
 /*
 All buttons, paragraphs, and visible components must be styled.
 */
