@@ -15,8 +15,14 @@ h1{
 p{
     color: aliceblue;
     text-align: center;
-    font-size: 25px
+    font-size: 25px;
+    background-color: rgba(0 ,0 ,0 , 0.5);
+    
 }
+/*
+this is for going behind text so it can be seen with white/light backgrounds
+*/
+
 
 #ghost {
     display: block;
@@ -77,11 +83,14 @@ p{
     margin: 5px;
 }
 
+/*
 #next {
     position: relative;
     left: 50%;
     transform: translateX(-50%);
 }
+*/
+
 /*
 All buttons, paragraphs, and visible components must be styled.
 */

@@ -49,6 +49,7 @@ bg.appendChild(passengerText);
 
 
 
+
 /// calls for next line to be shown and progresses to next line
 // stops going to next line when script is at its end
 nextBTN.addEventListener("click", function(event) {
