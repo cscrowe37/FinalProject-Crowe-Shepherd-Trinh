@@ -1,20 +1,132 @@
-// captain branch
-
 export function startCaptainRoute(introElements) {
-    // hide intro elements
-    introElements.forEach(el => {
-        if (el) {
-            el.hidden = true;
-            el.style.display = "none";
+    const background = document.getElementById("bg");
+    const nextButton = document.getElementById("next");
+    const puzzle = document.getElementById("override-puzzle");
+    const codeInput = document.getElementById("override-code");
+
+    // This is the code the player finds in the navigation logs.
+    const overrideCode = "2047";
+
+    for (const element of introElements) {
+        if (element) {
+            element.style.display = "none";
         }
-    })
+    }
 
+    background.style.backgroundImage = "url('img/potentialBGs/Bridge.jpg')";
 
-// change background
-bg.style.backgroundImage = "url('../img/potentialBGs/Bridge.jpg')";
+    const storyText = document.createElement("p");
+    const feedback = document.createElement("p");
+    const choices = document.createElement("div");
 
-// write your branch code here
+    background.appendChild(storyText);
+    background.appendChild(feedback);
+    background.appendChild(choices);
 
+    showScene("You wake up on the bridge as the captain.", showCaptainChoices);
 
+    // Display a scene and reset the controls from the previous scene.
+    function showScene(text, nextAction) {
+        storyText.textContent = text;
+        feedback.textContent = "";
+        choices.textContent = "";
+        puzzle.hidden = true;
+        puzzle.style.display = "none";
 
+        nextButton.onclick = null;
+        nextButton.style.display = "none";
+
+        if (nextAction) {
+            nextButton.textContent = "Next";
+            nextButton.hidden = false;
+            nextButton.style.display = "inline-block";
+            nextButton.onclick = nextAction;
+        }
+    }
+
+    function addChoice(label, action) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.addEventListener("click", action);
+        choices.appendChild(button);
+    }
+
+    function showCaptainChoices() {
+        showScene("What should you do first?");
+        addChoice("Try to steer the ship", steerShip);
+        addChoice("Call engineering", callEngineering);
+        addChoice("Check the navigation logs", checkLogs);
+    }
+
+    function steerShip() {
+        showScene("The steering display points right. Which way do you turn?");
+
+        addChoice("Turn left", function () {
+            feedback.textContent = "Check the arrow and try again.";
+        });
+
+        addChoice("Turn right", function () {
+            showScene("The controls respond too slowly.", showCrashEnding);
+        });
+    }
+
+    function callEngineering() {
+        showScene("Engineering reports a power failure.", showPowerPuzzle);
+    }
+
+    function showPowerPuzzle() {
+        showScene("Switch A is offline. Switch B is ready. Pick a switch.");
+
+        addChoice("Switch A", function () {
+            feedback.textContent = "Switch A is offline. Try again.";
+        });
+
+        addChoice("Switch B", function () {
+            showScene("Backup power comes on too late.", showCrashEnding);
+        });
+    }
+
+    function checkLogs() {
+        showScene("You find a record of the last autopilot update.", showCode);
+    }
+
+    function showCode() {
+        showScene("Emergency override code: " + overrideCode, showOverridePuzzle);
+    }
+
+    function showOverridePuzzle() {
+        showScene("Enter the four-digit code from the navigation log.");
+        puzzle.hidden = false;
+        puzzle.style.display = "block";
+        codeInput.value = "";
+
+        addChoice("Submit code", checkOverrideCode);
+        addChoice("View the code again", showCode);
+        codeInput.focus();
+    }
+
+    function checkOverrideCode() {
+        const answer = codeInput.value;
+        const fourDigits = /^[0-9]{4}$/;
+
+        if (!fourDigits.test(answer)) {
+            feedback.textContent = "Enter exactly four digits.";
+        } else if (answer === overrideCode) {
+            showEnding("WIN: You regain control and save the ship.");
+        } else {
+            feedback.textContent = "Wrong code. Check the log and try again.";
+        }
+    }
+
+    function showCrashEnding() {
+        showEnding("LOSE: The ship crashes.");
+    }
+
+    function showEnding(text) {
+        showScene(text);
+        addChoice("Play again", function () {
+            window.location.reload();
+        });
+    }
 }
