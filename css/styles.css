@@ -77,11 +77,15 @@ p{
     margin: 5px;
 }
 
+
+/*
 #next {
     position: relative;
     left: 50%;
     transform: translateX(-50%);
 }
+*/
+
 /*
 All buttons, paragraphs, and visible components must be styled.
 */
