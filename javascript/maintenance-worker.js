@@ -252,7 +252,7 @@ function PanelPuzzle() {
 // attached to: leave room btn
 function LeaveRoom() {
     hidePathButtons(); // hides other buttons
-    bg.style.backgroundImage = "url('../img/potentialBGs/Corridor.png')";
+    bg.style.backgroundImage = "url('img/potentialBGs/Corridor.png')";
     addNewOption("Look to The Left", "look-left", 4);
     addNewOption("Look Ahead", "look-ahead", 5, brokenLightbulb);
     addNewOption("Look to The Right", "look-right", 6);
@@ -268,7 +268,7 @@ function TalkToOther() {
 }
 
 function ControlRoomAccess(){
-    bg.style.backgroundImage = "url('../img/potentialBGs/Engine room redder.png')";
+    bg.style.backgroundImage = "url('img/potentialBGs/Engine room redder.png')";
     ghost.style.display = "none";
 
     let accessBox = document.createElement("div");
@@ -376,7 +376,7 @@ function ControlRoomPuzzle(){
 
     function controlRoomSuccess(){
         ghost.style.display = "block";
-        bg.style.backgroundImage = "url('../img/potentialBGs/Engine room basic.png')"
+        bg.style.backgroundImage = "url('img/potentialBGs/Engine room basic.png')"
         Narration("The main terminal turns blue. You've successfully stabilized the ship just in time!");
         endOfRoute = true;
 
@@ -540,7 +540,7 @@ function lightbulbPuzzle(){
 
 
 function goToControlRoom(){
-    bg.style.backgroundImage = "url('../img/potentialBGs/Engine room redder.png')";
+    bg.style.backgroundImage = "url('img/potentialBGs/Engine room redder.png')";
     endOfRoute = true;
 }
 
