@@ -49,7 +49,7 @@ export function startMaintenanceRoute(introElements) {
 
 
     // change background
-    bg.style.backgroundImage = "url('img/potentialBGs/Hangar.png')";
+    bg.style.backgroundImage = "url('img/potentialBGs/Hangar.png')";//this a comment to help github refresh this line with a change
 
     // center the ghost
     ghost.style.position = "relative";
