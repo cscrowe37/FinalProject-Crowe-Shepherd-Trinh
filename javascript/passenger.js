@@ -40,7 +40,7 @@ export function startPassengerRoute(introElements) {
 
 
 // change background
-bg.style.backgroundImage = "url('../img/potentialBGs/Quarters.jpg')";
+bg.style.backgroundImage = "url('img/potentialBGs/Quarters.jpg')";S
 
 // write your branch code here:
 
