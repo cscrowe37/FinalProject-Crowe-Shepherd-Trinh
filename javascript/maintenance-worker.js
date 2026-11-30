@@ -118,12 +118,29 @@ function nextScene(line = '', scene = '_') {
 // used to create a new button
 // pass in a name (assigned to the innerHTML of the button), id, prompt (reference to the prompts array), and function to call when clicked
 function addNewOption(BTNname, BTNid, prompt, onClickAction) {
+    let btnContainer = document.getElementById("options-container");
+    if (!btnContainer){
+        btnContainer = document.createElement("div");
+        btnContainer.id = "options-container";
+        btnContainer.style.position = "fixed";
+        btnContainer.style.bottom = "70px";
+        btnContainer.style.left = "50%";
+        btnContainer.style.transform = "translateX(-50%)";
+        btnContainer.style.display = "flex";
+        btnContainer.style.gap = "15px";
+        btnContainer.style.zIndex = "100";
+        bg.appendChild(btnContainer);
+    }
+
+
     let newBTN = document.createElement("button"); // creates new button
     newBTN.innerHTML = BTNname; // assigns it's name to its innerHTML
     newBTN.id = BTNid; // assignes its id
+    newBTN.style.fontSize = "20px";
 
-    bg.appendChild(newBTN); // appends to the background
+    btnContainer.appendChild(newBTN); // appends to the background
     btns.push(newBTN); // adds to btns array
+    
 
     newBTN.addEventListener("click", function (event) {
         current_prompt = promptsArray[prompt]; // starts the new text prompt
@@ -146,12 +163,6 @@ function hidePathButtons() {
         }
     })
 }
-// hides an individual button
-function hideBTN(btnID){
-    let btn = document.getElementById(btnID);
-    btn.hidden = true;
-    btn.style.display = "none";
-}
 
 let panelSolved = false;
 
@@ -165,7 +176,7 @@ function startPanelPuzzle(){
 function PanelPuzzle() {
     console.log("you chose the panel puzzle");
     hidePathButtons(); // hides other buttons
-    //nextBTN.style.display = "none";
+    ghost.style.display = "none";
 
     const symbols = ["⚡", "⚙️", "🔋", "🔧"];
     const targetSymbol = "⚡";
@@ -173,16 +184,20 @@ function PanelPuzzle() {
 
     let puzzleBox = document.createElement("div");
     puzzleBox.id = "panel-puzzle-box";
+    puzzleBox.style.cssText = "background: rgba(15, 23, 42, 0.95); border: 2px solid #38bdf8; padding: 20px; border-radius: 8px; color: white; text-align: center; max-width: 450px; margin: 20px auto;";
     
     let goalText = document.createElement("p");
     goalText.textContent = `Align all 3 circuits to [${targetSymbol}] to restore auxiliary power!`;
     puzzleBox.appendChild(goalText);
 
     let dialsRow = document.createElement("div");
+    dialsRow.style.cssText = "display: flex; justify-content: center; gap: 15px; margin: 20px 0;";
     
     for (let i = 0; i < 3; i++){
         let dialBTN = document.createElement("button");
         dialBTN.textContent = symbols[dialStates[i]];
+
+        dialBTN.style.cssText = "width: 70px; height: 80px; font-size: 28px; background: #1e293b; border: 2px solid #64748b; border-radius: 6px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;";
         
         dialBTN.addEventListener("click", function(){
             if (panelSolved) return;
@@ -230,6 +245,7 @@ function PanelPuzzle() {
         Narration("The panel clicks into place.")
         addNewOption("Go to next room", 'leave-btn', 8);
         endOfRoute = true;
+        ghost.style.display = "block";
     }
 }
 
@@ -252,36 +268,53 @@ function TalkToOther() {
 }
 
 function ControlRoomAccess(){
-    bg.style.background = "url('../img/potentialBGs/Engine room redder.png')";
+    bg.style.backgroundImage = "url('../img/potentialBGs/Engine room redder.png')";
+    ghost.style.display = "none";
+
+    let accessBox = document.createElement("div");
+    accessBox.id = "access-puzzle-box";
+    accessBox.style.cssText = "background: rgba(15, 23, 42, 0.95); border: 2px solid #38bdf8; padding: 20px; border-radius: 8px; color: white; text-align: center; max-width: 450px; margin: 20px auto;";
+
+    let titleText = document.createElement("h3");
+    titleText.textContent = "Main Terminal - Security Clearance";
+    accessBox.appendChild(titleText);
+
+    let instructionsText = document.createElement("p");
+    instructionsText.innerHTML = "Enter the 4-digit security code."
+    accessBox.appendChild(instructionsText);
 
     let codeInput = document.createElement("input");
     codeInput.type = "text";
     codeInput.id = "main-control-code";
-    codeInput.label = "Enter Main Terminal Code";
+    codeInput.placeholder = "Enter Code...";
+    codeInput.style.cssText = "padding: 8px; font-size: 16px; margin-right: 10px; border-radius: 4px; border: 1px solid #64748b; background: #1e293b; color: white; width: 150px;";
+    accessBox.appendChild(codeInput);
+
 
     let codeSubmit = document.createElement("button");
     codeSubmit.id = "submit-code";
     codeSubmit.innerHTML = "Submit Code";
-    let inputFeedback = document.createElement("p");
-    bg.appendChild(inputFeedback);
+    codeSubmit.style.cssText = "padding: 8px 16px; font-size: 16px; background: #22c55e; color: white; border: none; border-radius: 4px; cursor: pointer;";
+    accessBox.appendChild(codeSubmit);
 
-    bg.appendChild(codeInput);
-    bg.appendChild(codeSubmit);
+    let inputFeedback = document.createElement("p");
+    inputFeedback.style.fontSize = "14px";
+    inputFeedback.style.marginTop = "15px";
+    accessBox.appendChild(inputFeedback);
+
+    bg.appendChild(accessBox)
 
     codeSubmit.addEventListener("click", function(event){
         event.preventDefault();
         
         if (codeInput.value === "6843"){
-            codeInput.hidden = true;
-            codeSubmit.hidden = true;
-            codeInput.style.display = "none";
-            codeSubmit.style.display = "none";
-            inputFeedback.hidden = true;
-            inputFeedback.style.display = "none";
+            ghost.style.display = "block";
+            accessBox.remove();
             ControlRoomPuzzle();
         }
         else{
-            inputFeedback.innerHTML = "Invalid Code";
+            inputFeedback.style.color = "#ef4444";
+            inputFeedback.innerHTML = "Invalid Code. Access Denied.";
         }
     })
 }
@@ -349,11 +382,27 @@ function ControlRoomPuzzle(){
 
         let victoryText = document.createElement("h2");
         victoryText.textContent = "YOU WIN! SHIP SAVED!";
+        victoryText.style.cssText = "position: fixed; top: 15%; left: 50%; transform: translateX(-50%); font-size: 36px; color: #22c55e; text-shadow: 0 0 10px rgba(34, 197, 94, 0.5); z-index: 100; text-align: center;";
         bg.appendChild(victoryText);
+
+        let btnContainer = document.getElementById("options-container");
+    if (!btnContainer){
+        btnContainer = document.createElement("div");
+        btnContainer.id = "options-container";
+        btnContainer.style.position = "fixed";
+        btnContainer.style.bottom = "70px";
+        btnContainer.style.left = "50%";
+        btnContainer.style.transform = "translateX(-50%)";
+        btnContainer.style.display = "flex";
+        btnContainer.style.gap = "15px";
+        btnContainer.style.zIndex = "100";
+        bg.appendChild(btnContainer);
+    }
 
         let playAgain = document.createElement("button");
         playAgain.innerHTML = "Play Again?";
-        bg.appendChild(playAgain);
+        playAgain.style.fontSize = "20px";
+        btnContainer.appendChild(playAgain);
         playAgain.addEventListener("click", function(){
             window.location.reload();
         })
@@ -498,12 +547,27 @@ function goToControlRoom(){
 
 function shipCrash(){
     Narration("You ran out of time and the ship crashed. Maybe there's another way?");
+    let btnContainer = document.getElementById("options-container");
+    if (!btnContainer){
+        btnContainer = document.createElement("div");
+        btnContainer.id = "options-container";
+        btnContainer.style.position = "fixed";
+        btnContainer.style.bottom = "70px";
+        btnContainer.style.left = "50%";
+        btnContainer.style.transform = "translateX(-50%)";
+        btnContainer.style.display = "flex";
+        btnContainer.style.gap = "15px";
+        btnContainer.style.zIndex = "100";
+        bg.appendChild(btnContainer);
+    }
+
     let retryBTN = document.createElement("button");
     retryBTN.innerHTML = "Try Again?";
+    retryBTN.style.fontSize = "20px";
     
     endOfRoute = false;
 
-    bg.appendChild(retryBTN);
+    btnContainer.appendChild(retryBTN);
 
     retryBTN.addEventListener("click", function(){
         window.location.reload();
