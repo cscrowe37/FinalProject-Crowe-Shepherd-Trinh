@@ -29,6 +29,14 @@ export function startPassengerRoute(introElements) {
             el.style.display = "none";
         }
     })
+    let reloadBTN = document.createElement("button");
+    reloadBTN.innerHTML="restart";
+    reloadBTN.id="reload";
+    reloadBTN.addEventListener("click",function(event){
+        window.location.reload();
+    })
+    bg.appendChild(reloadBTN);
+
 
 
 // change background
