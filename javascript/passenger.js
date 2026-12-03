@@ -1,6 +1,7 @@
 // passenger branch
 
-
+const JSONCurrentState = '';
+const objCurrentState = {current_line:0,current_script:0,current_BG:"url('img/potentialBGs/Quarters.jpg')",current_buttons:{}};
 let ghost = document.getElementById("ghost");
 let nextBTN = document.getElementById("next");
 let hasbag = false;
@@ -12,7 +13,8 @@ let path2 = new Array("You sit on the bed","The people who know what they are do
 let path2P2 = new Array("This body must have had a fasination with the cosmos","The lights of the aurora are quickly replaces with oranges and reds","blues and greens mix with the other colors, must be from some important ship parts","You are releived");
 let path3 = new Array("You walk out the door","your eyes dart left then right","You see two signs, Whitch do you follow (one says Fire exit) (one says Escape Pods)");
 let path3Fire = new Array("You Find a flight of stairs that go down","The stairs evetually lead to an escape door","It is very apparent that the door is used for a ground evacuation");
-let path3Escape = new Array("You get inside the escape pod", "You set your bag down beside you and sigh","Wait, when did you get your bag?","Wait, why is no one else here?","You decide to dismiss your questions and pull the eject lever", " Your pod shoots off and deploys a parachute","You watch through the window as the main ship falls to the planet and explodes","After landing you realise the planet is barren",);
+let path3Escape = new Array("You get inside the escape pod", "You set your bag down beside you and sigh","Wait, when did you get your bag?","Wait, why is no one else here?","You decide to dismiss your questions and pull the eject lever");
+let path3EscapeP2 = new Array(" Your pod shoots off and deploys a parachute","You watch through the window as the main ship falls to the planet and explodes","After landing you realise the planet is barren");
 //background element
 let bg = document.getElementById("bg");
 //choices element
@@ -23,9 +25,19 @@ bg.appendChild(choices);
 let btns = [];
 
 //current script (path) and the current line
-let scriptsArray = new Array(script1,path1,path1P2,path2,path2P2,path3,path3Fire,path3Escape);
+let scriptsArray = new Array(script1,path1,path1P2,path2,path2P2,path3,path3Fire,path3Escape,path3EscapeP2);
 let current_script = scriptsArray[0];
 let current_line = 0;
+
+
+//////restart button
+ let reloadBTN = document.createElement("button");
+reloadBTN.innerHTML="restart";
+reloadBTN.id="reload";
+reloadBTN.addEventListener("click",function(event){
+    window.location.reload();
+})
+bg.appendChild(reloadBTN);
 
 //starts up the passenger Route
 export function startPassengerRoute(introElements) {
@@ -36,14 +48,8 @@ export function startPassengerRoute(introElements) {
             el.style.display = "none";
         }
     })
-    //////restart button
-    let reloadBTN = document.createElement("button");
-    reloadBTN.innerHTML="restart";
-    reloadBTN.id="reload";
-    reloadBTN.addEventListener("click",function(event){
-        window.location.reload();
-    })
-    bg.appendChild(reloadBTN);
+
+   
 
 
 
@@ -95,6 +101,7 @@ nextBTN.addEventListener("click", function(event) {
     }
     else if  (current_line == current_script.length && current_script == path1P2){
         //end game
+        endGame();
     }
 
     ///////////////////path2
@@ -105,6 +112,7 @@ nextBTN.addEventListener("click", function(event) {
     }
     else if (current_line == current_script.length && current_script == path2P2){
     //end game
+    endGame();
     }
 
 
@@ -112,6 +120,16 @@ nextBTN.addEventListener("click", function(event) {
     else if (current_line == current_script.length && current_script == path3){
         path3Choices();
         current_line++;
+    }
+    else if (current_line == current_script.length && current_script == path3Escape){
+        bg.style.backgroundImage = "url(img/potentialBGs/DesertNight.jpg)";
+        current_script = path3EscapeP2;
+        current_line = 0 ;
+        nextScene(current_script[current_line]);
+        current_line++;
+    }
+    else if (current_line == current_script.length && (current_script == path3EscapeP2 || current_script == path3Fire)){
+        endGame();
     }
 
 
@@ -140,18 +158,15 @@ function nextScene(line='',scene = '_'){
     }
 }
 
-
-
-function addChoice(label, action) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = label;
-    button.addEventListener("click", action);
-    button.style.fontSize = "20px";
-    
-    btns.push(button);
-    return button;
+// end game and asked player to restart
+function endGame(){
+    Narration("Thank you for playing, try one of the other paths!");
+    nextBTN.hidden = true;
+    reloadBTN.style.position = "fixed";
+    reloadBTN.style.right = "50%";
+    reloadBTN.style.bottom = "30%";
 }
+
 function hideChoices(){
     btns.forEach(el => {
         if (el) {
@@ -199,9 +214,20 @@ function path2Wait(){
     hideChoices();
 }
 function path3escape(){
+    bg.style.backgroundImage = "url(img/potentialBGs/BaseCorridor.jpg)";
 
     hideChoices();
     new Audio("sound/footsteps.mp3").play();
+}
+function path3Firestart(){
+    
+    hideChoices();
+}
+function path3EscapePodstart(){
+    bg.style.backgroundImage = "url(img/potentialBGs/Hangar.png)";
+    hideChoices();
+
+
 }
 //////////////////////////////////////////////////////
 ////////////////////path chosing buttons
@@ -235,6 +261,7 @@ function addNewOption(BTNname, BTNid, prompt, onClickAction) {
         current_script = scriptsArray[prompt]; // starts the new text prompt
         current_line = 0;
         nextScene(current_script[current_line]);
+        current_line++;
         newBTN.hidden = true;
         newBTN.style.display = "none";
         //unhides next button
@@ -244,16 +271,12 @@ function addNewOption(BTNname, BTNid, prompt, onClickAction) {
         }
     })
 }
-    //btnContainer.appendChild(addChoice("Pack your bags",path1Pack));
-    //btnContainer.appendChild(addChoice("Just Wait",path2Wait));
-    //btnContainer.appendChild(addChoice("Try to escape",path3escape));
-
 
 
 
 
 
 function path3Choices(){
-    addNewOption("Stairs","stairs",6,hideChoices);
-    addNewOption("Escape pods","escapepods",7,hideChoices);
+    addNewOption("Stairs","stairs",6,path3Firestart);
+    addNewOption("Escape pods","escapepods",7,path3EscapePodstart);
 }
