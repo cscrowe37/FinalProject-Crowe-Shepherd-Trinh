@@ -49,7 +49,6 @@ export function startPassengerRoute(introElements) {
         }
     })
 
-   
 
 
 
@@ -84,12 +83,13 @@ nextBTN.addEventListener("click", function(event) {
     if (current_line < current_script.length){
     nextScene(current_script[current_line]);
     current_line ++;
+    objCurrentState.current_line = current_line;
     }
     //calls the path buttons at the end of the passenger intro script
     else if (current_line == current_script.length && current_script == script1){
         addNewOption("Pack up","packbtn",1,path1Pack);
         addNewOption("Just wait","waitbtn",3,path2Wait);
-        addNewOption("try to escape","escapebtn",5, path3escape);
+        addNewOption("try to escape","escapebtn",5, path3escape,"url(img/potentialBGs/BaseCorridor.jpg)");
         current_line ++;
     }
 
@@ -122,10 +122,10 @@ nextBTN.addEventListener("click", function(event) {
         current_line++;
     }
     else if (current_line == current_script.length && current_script == path3Escape){
-        bg.style.backgroundImage = "url(img/potentialBGs/DesertNight.jpg)";
+        //bg.style.backgroundImage = "url(img/potentialBGs/DesertNight.jpg)";
         current_script = path3EscapeP2;
         current_line = 0 ;
-        nextScene(current_script[current_line]);
+        nextScene(current_script[current_line],"url(img/potentialBGs/DesertNight.jpg)");
         current_line++;
     }
     else if (current_line == current_script.length && (current_script == path3EscapeP2 || current_script == path3Fire)){
@@ -154,6 +154,7 @@ function nextScene(line='',scene = '_'){
     Narration(line);
     //background
     if (scene != '_'){
+        bg.style.backgroundImage = scene;
         //change background
     }
 }
@@ -214,8 +215,6 @@ function path2Wait(){
     hideChoices();
 }
 function path3escape(){
-    bg.style.backgroundImage = "url(img/potentialBGs/BaseCorridor.jpg)";
-
     hideChoices();
     new Audio("sound/footsteps.mp3").play();
 }
@@ -224,14 +223,13 @@ function path3Firestart(){
     hideChoices();
 }
 function path3EscapePodstart(){
-    bg.style.backgroundImage = "url(img/potentialBGs/Hangar.png)";
     hideChoices();
 
 
 }
 //////////////////////////////////////////////////////
 ////////////////////path chosing buttons
-function addNewOption(BTNname, BTNid, prompt, onClickAction) {
+function addNewOption(BTNname, BTNid, prompt, onClickAction,background='_') {
     let btnContainer = document.getElementById("options-container");
     if (!btnContainer){
         btnContainer = document.createElement("div");
@@ -260,7 +258,7 @@ function addNewOption(BTNname, BTNid, prompt, onClickAction) {
     newBTN.addEventListener("click", function (event) {
         current_script = scriptsArray[prompt]; // starts the new text prompt
         current_line = 0;
-        nextScene(current_script[current_line]);
+        nextScene(current_script[current_line],background);
         current_line++;
         newBTN.hidden = true;
         newBTN.style.display = "none";
@@ -278,5 +276,5 @@ function addNewOption(BTNname, BTNid, prompt, onClickAction) {
 
 function path3Choices(){
     addNewOption("Stairs","stairs",6,path3Firestart);
-    addNewOption("Escape pods","escapepods",7,path3EscapePodstart);
+    addNewOption("Escape pods","escapepods",7,path3EscapePodstart,"url(img/potentialBGs/Hangar.png)");
 }
