@@ -25,24 +25,19 @@ let talkPrompt = new Array("You talk to another Maintenance Worker",
     "Ghost: Do you know the code?",
     "Worker: Shouldn't you already know it? eh, whatever its 6843",
     "Ghost: Thanks, I better get going.");
-let panelLeftPrompt = new Array("There doesn't appear to be anything over here",
-    "I should keep looking");
+let panelLeftPrompt = new Array("There doesn't appear to be anything over here");
 let panelAheadPrompt = new Array("It looks like there's a light out up ahead.",
     "It's pretty close to the main control room",
     "Maybe that's whats causing the ship to crash.");
-let panelRightPrompt = new Array("Nothing over here.",
-    "I should keep looking");
-let brokenLightPrompt = new Array("You've arrived at the broken lightbulb.",
-    "Instructions", "Puzzle");
-let finishedPanelPrompt = new Array("You fixed the panel",
-    "That doesn't appear to have fixed the ship",
+let panelRightPrompt = new Array("Nothing over here.");
+let brokenLightPrompt = new Array("You fixed the broken lightbulb", "It doesn't appear to have fixed the ship", "There must be something broken somewhere else", "The main control room maybe?");
+let finishedPanelPrompt = new Array("That doesn't appear to have fixed the ship",
     "There must be something else that needs fixed",
     " I should keep looking");
 let emptyPrompt = new Array("");
 let finishedLightbulbPrompt = new Array("You make it to the control room",
     "Things are looking dire");
-let controlRoomPrompt = new Array("I've made it to the main control room",
-    " I need to enter the code to access the Main Terminal");
+let controlRoomPrompt = new Array("I've made it to the main control room, I need to enter the code to access the Main Terminal", "");
 
 // current prompt and current line
 let promptsArray = new Array(introPrompt, panelPrompt, leavePrompt, talkPrompt, panelLeftPrompt, panelAheadPrompt, panelRightPrompt, brokenLightPrompt, finishedPanelPrompt, emptyPrompt, finishedLightbulbPrompt, controlRoomPrompt);
@@ -56,6 +51,8 @@ let btns = [];
 let endOfRoute = false;
 let panelSolved = false;
 
+let endOfDialogue = null;
+
 // starts the maintenance worker route
 export function startMaintenanceRoute(introElements) {
     // hide intro elements
@@ -68,7 +65,7 @@ export function startMaintenanceRoute(introElements) {
 
 
     // change background
-    bg.style.backgroundImage = "url('img/potentialBGs/Hangar.png')";//this a comment to help github refresh this line with a change
+    bg.style.backgroundImage = "url('img/potentialBGs/Hangar.png')";
 
     // center the ghost
     ghost.style.cssText = "position: relative; top: 50%; transform: translateY(100%);";
@@ -97,6 +94,7 @@ export function startMaintenanceRoute(introElements) {
             current_line++
         }
         else if (current_line == current_prompt.length && current_prompt == introPrompt) { // creates the new option buttons at the end of the passenger intro script
+            hideNextBTN();
             addNewOption("Fix Broken Panel", "panel-BTN", 1, startPanelPuzzle);
             addNewOption("Leave Room", "leave-room-BTN", 2, LeaveRoom);
             addNewOption("Talk to other Maintenance Worker", "talk-BTN", 3, TalkToOther);
@@ -109,8 +107,18 @@ export function startMaintenanceRoute(introElements) {
         else if (current_line == current_prompt.length && current_prompt == finishedLightbulbPrompt && endOfRoute) { // crashes the ship once the player finishs the dialogue for the route
             shipCrash();
         }
+        else if (endOfDialogue) {
+            hideNextBTN();
+            endOfDialogue()
+            endOfDialogue = null;
+        }
     })
 
+
+}
+
+function hideNextBTN(){
+    nextBTN.style.display = "none";
 
 }
 
@@ -150,6 +158,7 @@ function addNewOption(BTNname, BTNid, prompt, onClickAction) {
 
 
     newBTN.addEventListener("click", function () { // gives newly created buttons an event listener
+        nextBTN.style.display = "block";
         current_prompt = promptsArray[prompt]; // assigns the new text prompt
         current_line = 0; // resets the line of the text prompt to 0
         nextScene(current_prompt[current_line]); // starts the new text prompt
@@ -174,7 +183,10 @@ function hidePathButtons() {
 // starts pre-panel puzzle dialogue and creates a button that starts the puzzle when pressed
 function startPanelPuzzle() {
     hidePathButtons(); // hides any other buttons
-    addNewOption("Start Puzzle", "start-panel-puzzle", 9, PanelPuzzle);
+    endOfDialogue = function () {
+        addNewOption("Start Puzzle", "start-panel-puzzle", 9, PanelPuzzle);
+    }
+
 }
 
 // attached to: panel btn
@@ -251,10 +263,11 @@ function PanelPuzzle() {
 
     function panelSuccess() {
         Narration("The panel clicks into place.")
-        addNewOption("Go to next room", 'leave-btn', 8);
+        addNewOption("Look around", 'leave-btn', 8);
+
         endOfRoute = true;
         ghost.style.display = "block";
-        nextBTN.style.display = " block";
+        hideNextBTN();
     }
 }
 
@@ -262,9 +275,12 @@ function PanelPuzzle() {
 function LeaveRoom() {
     hidePathButtons(); // hides other buttons
     bg.style.backgroundImage = "url('img/potentialBGs/Corridor.png')";
-    addNewOption("Look to The Left", "look-left", 4);
-    addNewOption("Look Ahead", "look-ahead", 5, brokenLightbulb);
-    addNewOption("Look to The Right", "look-right", 6);
+    endOfDialogue = function () {
+        addNewOption("Look to The Left", "look-left", 4, hideNextBTN);
+        addNewOption("Look Ahead", "look-ahead", 5, brokenLightbulb);
+        addNewOption("Look to The Right", "look-right", 6, hideNextBTN);
+    }
+
 
 }
 
@@ -272,13 +288,15 @@ function LeaveRoom() {
 // attached to: talk to maintenance worker btn
 function TalkToOther() {
     hidePathButtons(); // hides other buttons
-    console.log("You chose to talk to the other maintenance worker.")
-    addNewOption("Go To Main Control Room", "main-control-room", 11, ControlRoomAccess);
+    endOfDialogue = function () {
+        addNewOption("Go To Main Control Room", "main-control-room", 11, ControlRoomAccess);
+    }
 }
 
 function ControlRoomAccess() {
     bg.style.backgroundImage = "url('img/potentialBGs/Engine room redder.png')";
     ghost.style.display = "none";
+    hideNextBTN();
 
     let accessBox = document.createElement("div");
     accessBox.id = "access-puzzle-box";
@@ -437,7 +455,10 @@ function ControlRoomPuzzle() {
 
 function brokenLightbulb() {
     hidePathButtons();
-    addNewOption("Go to Broken Lightbulb", "broken-lightbulb", 7, lightbulbPuzzle);
+    endOfDialogue = function () {
+        addNewOption("Go to Broken Lightbulb", "broken-lightbulb", 7, lightbulbPuzzle);
+    }
+
 }
 
 let lightbulbSolved = false;
@@ -445,7 +466,7 @@ let activeKeyListener = null;
 
 function lightbulbPuzzle() {
     hidePathButtons();
-    nextBTN.style.display = "none";
+    hideNextBTN();
     ghost.style.display = "none";
 
     let switches = [false, false, true];
@@ -558,11 +579,14 @@ function lightbulbPuzzle() {
 
 
     function lightbulbSuccess() {
-        Narration("The corridor light hums back to life. You can clearly see the secure pathway leading toward the main control room now.");
+        //Narration("The corridor light hums back to life. You can clearly see the secure pathway leading toward the main control room now.");
         nextBTN.style.display = "block";
         ghost.style.display = "block";
 
-        addNewOption("Head to Main Control Room", "control-room-btn", 10, goToControlRoom);
+        endOfDialogue = function () {
+            addNewOption("Head to Main Control Room", "control-room-btn", 10, goToControlRoom);
+        }
+
     }
 
     document.addEventListener("keydown", activeKeyListener);
@@ -576,6 +600,7 @@ function goToControlRoom() {
 
 function shipCrash() {
     Narration("You ran out of time and the ship crashed. Maybe there's another way?");
+    hideNextBTN();
     let btnContainer = document.getElementById("options-container");
     if (!btnContainer) {
         btnContainer = document.createElement("div");
