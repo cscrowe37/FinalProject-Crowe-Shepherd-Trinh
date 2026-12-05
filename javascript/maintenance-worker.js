@@ -1,5 +1,7 @@
 // maintenance worker branch
 
+import { ShipRoom } from './game-state.js';
+
 // ghost reference
 let ghost = document.getElementById("ghost");
 // next button reference
@@ -52,6 +54,8 @@ let endOfRoute = false;
 
 let endOfDialogue = null;
 
+let room = new ShipRoom();
+
 class ShipPuzzle {
     constructor(name, solved = false){
         this.name = name;
@@ -100,7 +104,7 @@ export function startMaintenanceRoute(introElements) {
 
 
     // change background
-    bg.style.backgroundImage = "url('img/potentialBGs/Hangar.png')";
+    room.moveRooms("hangar");
 
     // center the ghost
     ghost.style.cssText = "position: relative; top: 50%; transform: translateY(100%);";
@@ -311,7 +315,7 @@ function PanelPuzzle() {
 // attached to: leave room btn
 function LeaveRoom() {
     hidePathButtons(); // hides other buttons
-    bg.style.backgroundImage = "url('img/potentialBGs/Corridor.png')";
+    room.moveRooms("corridor");
     endOfDialogue = function () {
         addNewOption("Look to The Left", "look-left", 4, hideNextBTN);
         addNewOption("Look Ahead", "look-ahead", 5, brokenLightbulb);
@@ -333,7 +337,7 @@ function TalkToOther() {
 }
 
 function ControlRoomAccess() {
-    bg.style.backgroundImage = "url('img/potentialBGs/Engine room redder.png')";
+    room.moveRooms("engine-red");
     ghost.style.display = "none";
     hideNextBTN();
 
@@ -465,7 +469,7 @@ function ControlRoomPuzzle() {
 
     function controlRoomSuccess() {
         ghost.style.display = "block";
-        bg.style.backgroundImage = "url('img/potentialBGs/Engine room basic.png')"
+        room.moveRooms("engine-blue");
         Narration("The main terminal turns blue. You've successfully stabilized the ship just in time!");
         endOfRoute = true;
 
@@ -635,7 +639,7 @@ function lightbulbPuzzle() {
 }
 
 function goToControlRoom() {
-    bg.style.backgroundImage = "url('img/potentialBGs/Engine room redder.png')";
+    room.moveRooms("engine-red");
     endOfRoute = true;
 }
 
