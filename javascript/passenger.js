@@ -1,5 +1,5 @@
 // passenger branch
-
+import { playerSettings } from './game-state.js';
 const JSONCurrentState = '';
 const objCurrentState = {current_line:0,current_script:0,current_BG:"url('img/potentialBGs/Quarters.jpg')",current_buttons:{}};
 let ghost = document.getElementById("ghost");
@@ -68,6 +68,7 @@ nextBTN.style.fontSize = "20px";
 let passengerText = document.createElement("p");
 passengerText.innerHTML = " ";
 passengerText.id = "passenger-text";
+passengerText.style.color = playerSettings.textColor;
 bg.appendChild(passengerText);
 nextScene(current_script[current_line]);
 current_line++;

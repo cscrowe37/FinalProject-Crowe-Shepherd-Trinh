@@ -1,3 +1,5 @@
+import { playerSettings } from './game-state.js';
+
 export function startCaptainRoute(introElements) {
     const background = document.getElementById("bg");
     const nextButton = document.getElementById("next");
@@ -18,6 +20,12 @@ export function startCaptainRoute(introElements) {
     const storyText = document.createElement("p");
     const feedback = document.createElement("p");
     const choices = document.createElement("div");
+
+    //// makes the text colors what the player put in
+    storyText.style.color = playerSettings.textColor;
+    feedback.style.color = playerSettings.textColor;
+    choices.style.color = playerSettings.textColor;
+
 
     background.appendChild(storyText);
     background.appendChild(feedback);
