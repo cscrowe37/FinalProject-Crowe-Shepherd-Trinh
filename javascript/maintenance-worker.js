@@ -1,6 +1,7 @@
 // maintenance worker branch
 
 import { ShipRoom } from './game-state.js';
+import { playerSettings } from './game-state.js';
 
 // ghost reference
 let ghost = document.getElementById("ghost");
@@ -118,6 +119,7 @@ export function startMaintenanceRoute(introElements) {
     let maintenanceText = document.createElement("p");
     maintenanceText.innerHTML = "";
     maintenanceText.id = "maintenance-text";
+    maintenanceText.style.color = playerSettings.textColor;
     bg.appendChild(maintenanceText);
 
     // starts maintenance worker intro dialogue
@@ -171,6 +173,7 @@ function Narration(line) {
 // updates line:
 function nextScene(line = '') {
     // Narration
+
     Narration(line);
 }
 
