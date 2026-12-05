@@ -49,9 +49,44 @@ let btns = [];
 
 // state flags
 let endOfRoute = false;
-let panelSolved = false;
 
 let endOfDialogue = null;
+
+class ShipPuzzle {
+    constructor(name, solved = false){
+        this.name = name;
+        this.solved = solved;
+    }
+
+    startPuzzle(){
+        switch (this.name){
+            case "panel-puzzle":
+                PanelPuzzle();
+                break;
+            case "lightbulb-puzzle":
+                lightbulbPuzzle();
+                break;
+            case "control-access":
+                ControlRoomAccess();
+                break;
+            case "control-terminal":
+                ControlRoomPuzzle();
+                break;
+        }
+    }
+
+    puzzleSolved(followUp){
+        this.solved = true;
+        followUp();
+    }
+}
+
+let panel = new ShipPuzzle("panel-puzzle");
+let lightbulb = new ShipPuzzle("lightbulb-puzzle");
+let controlAccess = new ShipPuzzle("control-access");
+let controlRoom = new ShipPuzzle("control-terminal");
+
+
 
 // starts the maintenance worker route
 export function startMaintenanceRoute(introElements) {
@@ -184,7 +219,9 @@ function hidePathButtons() {
 function startPanelPuzzle() {
     hidePathButtons(); // hides any other buttons
     endOfDialogue = function () {
-        addNewOption("Start Puzzle", "start-panel-puzzle", 9, PanelPuzzle);
+        addNewOption("Start Puzzle", "start-panel-puzzle", 9, function(){
+            panel.startPuzzle()
+        });
     }
 
 }
@@ -256,7 +293,7 @@ function PanelPuzzle() {
         if (allIconsMatched) {
             setTimeout(function () {
                 panelPuzzleBG.remove();
-                panelSuccess();
+                panel.puzzleSolved(panelSuccess);
             }, 1500);
         }
     }
@@ -289,7 +326,9 @@ function LeaveRoom() {
 function TalkToOther() {
     hidePathButtons(); // hides other buttons
     endOfDialogue = function () {
-        addNewOption("Go To Main Control Room", "main-control-room", 11, ControlRoomAccess);
+        addNewOption("Go To Main Control Room", "main-control-room", 11, function(){
+            controlAccess.startPuzzle();
+        });
     }
 }
 
@@ -337,7 +376,8 @@ function ControlRoomAccess() {
         if (codeInput.value == "6843") {
             ghost.style.display = "block";
             accessBox.remove();
-            ControlRoomPuzzle();
+            controlAccess.puzzleSolved(function(){
+                controlRoom.startPuzzle()});
         }
         else {
             inputFeedback.style.color = "#ef4444";
@@ -413,7 +453,7 @@ function ControlRoomPuzzle() {
 
             setTimeout(function () {
                 controlRoomBG.remove();
-                controlRoomSuccess();
+                controlRoom.puzzleSolved(controlRoomSuccess);
             }, 1500);
         }
         else {
@@ -456,7 +496,9 @@ function ControlRoomPuzzle() {
 function brokenLightbulb() {
     hidePathButtons();
     endOfDialogue = function () {
-        addNewOption("Go to Broken Lightbulb", "broken-lightbulb", 7, lightbulbPuzzle);
+        addNewOption("Go to Broken Lightbulb", "broken-lightbulb", 7, function(){
+            lightbulb.startPuzzle();
+        });
     }
 
 }
@@ -565,7 +607,7 @@ function lightbulbPuzzle() {
 
                 setTimeout(function () {
                     lightswitchBG.remove();
-                    lightbulbSuccess();
+                    lightbulb.puzzleSolved(lightbulbSuccess);
                 }, 1500)
             }
             else {
