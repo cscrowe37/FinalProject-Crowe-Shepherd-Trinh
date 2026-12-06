@@ -42,11 +42,15 @@ export function startCaptainRoute(introElements) {
     background.appendChild(storyImage);
     background.appendChild(imageHint);
     background.appendChild(storyText);
+    background.appendChild(puzzle);
     background.appendChild(feedback);
     background.appendChild(choices);
 
-    changeStoryImage("Bridge.jpg", "Spaceship bridge",
-        "The navigation logs might help.");
+    changeStoryImage(
+        "Bridge.jpg",
+        "Spaceship bridge",
+        "The navigation logs might help."
+    );
     showScene("You wake up on the bridge as the captain.", showCaptainChoices);
 
     function changeStoryImage(fileName, description, hint) {
@@ -119,8 +123,11 @@ export function startCaptainRoute(introElements) {
     }
 
     function checkLogs() {
-        changeStoryImage("Server Room.jpg", "Spaceship server room",
-            "Look for the emergency override code in the log.");
+        changeStoryImage(
+            "Server Room.jpg",
+            "Spaceship server room",
+            "Look for the emergency override code in the log."
+        );
         showScene("You find a record of the last autopilot update.", showCode);
     }
 

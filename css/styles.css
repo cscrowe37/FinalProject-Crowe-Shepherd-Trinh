@@ -123,6 +123,17 @@ button{
 #story-image-hint[hidden] {
     display: none;
 }
+#override-puzzle {
+    text-align: center;
+    margin: 12px 0;
+    color: white;
+}
+
+#override-code {
+    width: 100px;
+    text-align: center;
+    font-size: 18px;
+}
 
 /*
 All buttons, paragraphs, and visible components must be styled.
