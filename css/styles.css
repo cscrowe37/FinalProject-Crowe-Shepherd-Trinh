@@ -106,6 +106,23 @@ button{
     font-size: 20px;
 
 }
+#story-image {
+    display: block;
+    width: 220px;
+    max-width: 90%;
+    height: auto;
+    margin: 10px auto;
+}
+
+#story-image-hint {
+    text-align: center;
+    color: white;
+    margin: 8px 0;
+}
+
+#story-image-hint[hidden] {
+    display: none;
+}
 
 /*
 All buttons, paragraphs, and visible components must be styled.

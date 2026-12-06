@@ -1,12 +1,10 @@
-import { playerSettings } from './game-state.js';
+import { playerSettings } from "./game-state.js";
 
 export function startCaptainRoute(introElements) {
     const background = document.getElementById("bg");
     const nextButton = document.getElementById("next");
     const puzzle = document.getElementById("override-puzzle");
     const codeInput = document.getElementById("override-code");
-
-    // This is the code the player finds in the navigation logs.
     const overrideCode = "2047";
 
     for (const element of introElements) {
@@ -20,24 +18,49 @@ export function startCaptainRoute(introElements) {
     const storyText = document.createElement("p");
     const feedback = document.createElement("p");
     const choices = document.createElement("div");
+    choices.id = "captain-choices";
 
-    //// makes the text colors what the player put in
     storyText.style.color = playerSettings.textColor;
     feedback.style.color = playerSettings.textColor;
     choices.style.color = playerSettings.textColor;
 
+    const storyImage = document.createElement("img");
+    storyImage.id = "story-image";
 
+    const imageHint = document.createElement("div");
+    imageHint.id = "story-image-hint";
+    imageHint.hidden = true;
+
+    storyImage.addEventListener("mouseover", function () {
+        imageHint.hidden = false;
+    });
+
+    storyImage.addEventListener("mouseout", function () {
+        imageHint.hidden = true;
+    });
+
+    background.appendChild(storyImage);
+    background.appendChild(imageHint);
     background.appendChild(storyText);
     background.appendChild(feedback);
     background.appendChild(choices);
 
+    changeStoryImage("Bridge.jpg", "Spaceship bridge",
+        "The navigation logs might help.");
     showScene("You wake up on the bridge as the captain.", showCaptainChoices);
 
-    // Display a scene and reset the controls from the previous scene.
+    function changeStoryImage(fileName, description, hint) {
+        storyImage.src = "img/potentialBGs/" + fileName;
+        storyImage.alt = description;
+        imageHint.textContent = hint;
+        imageHint.hidden = true;
+    }
+
     function showScene(text, nextAction) {
         storyText.textContent = text;
         feedback.textContent = "";
         choices.textContent = "";
+        imageHint.hidden = true;
         puzzle.hidden = true;
         puzzle.style.display = "none";
 
@@ -96,6 +119,8 @@ export function startCaptainRoute(introElements) {
     }
 
     function checkLogs() {
+        changeStoryImage("Server Room.jpg", "Spaceship server room",
+            "Look for the emergency override code in the log.");
         showScene("You find a record of the last autopilot update.", showCode);
     }
 
