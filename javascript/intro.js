@@ -36,7 +36,7 @@ function playerSettingsSetup(){
     settingsBox.appendChild(settingsTitle);
 
     let instructions = document.createElement("p");
-    instructions.innerHTML = "Enter a name and choose a text color: ";
+    instructions.innerHTML = "Enter a name and choose a text color: \n (WARNING: this cannot be changed later)";
     settingsBox.appendChild(instructions);
 
     let nameInput = document.createElement("input");
@@ -75,7 +75,7 @@ function playerSettingsSetup(){
         playerSettings.name = nameInput.value;
         playerSettings.textColor = colorSelect.value;
 
-        playerSettings.saveSettings;
+        playerSettings.saveSettings();
 
         settingsBG.remove();
         document.getElementById("para1").style.color = playerSettings.textColor;

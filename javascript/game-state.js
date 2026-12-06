@@ -44,13 +44,13 @@ export class PlayerSettings {
 
     saveSettings(){
         let json = JSON.stringify(this);
-        document.cookie = "playerSetting=" + json + "; max-age=86400; path=/";
+        document.cookie = "playerSettings=" + json + "; max-age=86400; path=/";
     }
 
     loadSettings(){
         try {
             let cookies = document.cookie.split("; ");
-            let settingCookie = cookie.find(row => row.startsWith("playerSettings="));
+            let settingCookie = cookies.find(row => row.startsWith("playerSettings="));
 
             if (!settingCookie){
                 throw new Error("No settings cookie saved yet.");
@@ -70,3 +70,4 @@ export class PlayerSettings {
 
 export let playerSettings = new PlayerSettings();
 
+window.playerSettings = playerSettings;
