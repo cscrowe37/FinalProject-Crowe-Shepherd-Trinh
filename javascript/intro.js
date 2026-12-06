@@ -20,11 +20,16 @@ introElements.push(document.getElementById("para3"));
 
 playerSettings.loadSettings();
 
+document.getElementById("para1").style.color = playerSettings.textColor;
+document.getElementById("para2").style.color = playerSettings.textColor;
+document.getElementById("para3").style.color = playerSettings.textColor;
+
 if (playerSettings.name === "Ghost") {
     playerSettingsSetup();
+
 }
 
-function playerSettingsSetup(){
+function playerSettingsSetup() {
     let settingsBG = document.createElement("div");
     settingsBG.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 1000;";
 
@@ -71,23 +76,20 @@ function playerSettingsSetup(){
     settingsBG.appendChild(settingsBox);
     bg.appendChild(settingsBG);
 
-    submitBTN.addEventListener("click", function(){
+    submitBTN.addEventListener("click", function () {
         playerSettings.name = nameInput.value;
         playerSettings.textColor = colorSelect.value;
 
         playerSettings.saveSettings();
 
         settingsBG.remove();
-        document.getElementById("para1").style.color = playerSettings.textColor;
-        document.getElementById("para2").style.color = playerSettings.textColor;
-        document.getElementById("para3").style.color = playerSettings.textColor;
     })
 
 
 }
 
 
-possessBTN.addEventListener("click", function(event) {
+possessBTN.addEventListener("click", function (event) {
     event.preventDefault();
     possessBTN.hidden = true;
     possessBTN.style.display = "none";
@@ -112,15 +114,15 @@ possessBTN.addEventListener("click", function(event) {
     bg.appendChild(passenger);
     bg.appendChild(maintenance_worker);
 
-    captain.addEventListener("click", function(event) {
+    captain.addEventListener("click", function (event) {
         startCaptainRoute(introElements);
     });
 
-    passenger.addEventListener("click", function(event) {
+    passenger.addEventListener("click", function (event) {
         startPassengerRoute(introElements);
     });
 
-    maintenance_worker.addEventListener("click", function(event) {
+    maintenance_worker.addEventListener("click", function (event) {
         startMaintenanceRoute(introElements);
     });
 });

@@ -112,7 +112,7 @@ export function startMaintenanceRoute(introElements) {
 
 
     // moves next button to bottom right corner
-    nextBTN.style.cssText = "position: fixed; bottom: 30px; right: 40px; font-size: 20px; z-index: 10;";
+    // nextBTN.style.cssText = "position: fixed; bottom: 30px; right: 40px; font-size: 20px; z-index: 10;";
 
 
     // creates maintenance workers <p> tag used for dialogue
@@ -261,7 +261,7 @@ function PanelPuzzle() {
         let panelPuzzleBTN = document.createElement("button");
         panelPuzzleBTN.innerHTML = icons[buttonStates[i]];
 
-        panelPuzzleBTN.style.cssText = "width: 70px; height: 80px; font-size: 28px; background: #1e293b; border: 2px solid #64748b; border-radius: 6px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;";
+        panelPuzzleBTN.style.cssText = "width: 100px; height: 100px; font-size: 28px; background: #1e293b; border: 2px solid #64748b; border-radius: 6px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;";
 
         buttonsRow.appendChild(panelPuzzleBTN);
 
