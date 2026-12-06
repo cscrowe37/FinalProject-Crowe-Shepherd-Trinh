@@ -49,6 +49,9 @@ export function startPassengerRoute(introElements) {
         }
     })
 
+//show next button
+nextBTN.hidden = false;
+
 
 
 
@@ -58,10 +61,10 @@ bg.style.backgroundImage = "url('img/potentialBGs/Quarters.jpg')";//this is a co
 // write your branch code here:
 
 // moves next button to bottom right side bottom 3rd
-nextBTN.style.position = "fixed";
-nextBTN.style.bottom = "30%";
-nextBTN.style.right = "40px";
-nextBTN.style.fontSize = "20px";
+//nextBTN.style.position = "fixed";
+//nextBTN.style.bottom = "30%";
+//nextBTN.style.right = "40px";
+//nextBTN.style.fontSize = "20px";
 
 
 //makes pasenger text element

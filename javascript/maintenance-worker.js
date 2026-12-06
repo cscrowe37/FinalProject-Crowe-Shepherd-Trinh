@@ -103,12 +103,15 @@ export function startMaintenanceRoute(introElements) {
         }
     })
 
+    //show next button
+    nextBTN.hidden = false;
+
 
     // change background
     room.moveRooms("hangar");
 
     // center the ghost
-    ghost.style.cssText = "position: relative; top: 50%; transform: translateY(100%);";
+    //ghost.style.cssText = "position: relative; top: 50%; transform: translateY(100%);";
 
 
     // moves next button to bottom right corner
@@ -124,6 +127,7 @@ export function startMaintenanceRoute(introElements) {
 
     // starts maintenance worker intro dialogue
     nextScene(current_prompt[current_line]);
+    current_line++;
 
 
     // calls for next line to be shown and progresses to next line

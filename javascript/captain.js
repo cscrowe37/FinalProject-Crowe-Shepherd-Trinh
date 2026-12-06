@@ -13,6 +13,8 @@ export function startCaptainRoute(introElements) {
         }
     }
 
+    //show next button
+    nextButton.hidden = false;
     background.style.backgroundImage = "url('img/potentialBGs/Bridge.jpg')";
 
     const storyText = document.createElement("p");

@@ -10,6 +10,7 @@ import { playerSettings } from './game-state.js';
 
 let possessBTN = document.getElementById("story-button-1");
 let bg = document.getElementById("bg");
+let nextBTN = document.getElementById("next");
 
 let introElements = [];
 
@@ -23,6 +24,8 @@ playerSettings.loadSettings();
 document.getElementById("para1").style.color = playerSettings.textColor;
 document.getElementById("para2").style.color = playerSettings.textColor;
 document.getElementById("para3").style.color = playerSettings.textColor;
+//hides next button on start screen to lesson conffusion
+nextBTN.hidden = true;
 
 if (playerSettings.name === "Ghost") {
     playerSettingsSetup();
@@ -81,7 +84,10 @@ function playerSettingsSetup() {
         playerSettings.textColor = colorSelect.value;
 
         playerSettings.saveSettings();
-
+        //making text color for first time through
+        document.getElementById("para1").style.color = playerSettings.textColor;
+        document.getElementById("para2").style.color = playerSettings.textColor;
+        document.getElementById("para3").style.color = playerSettings.textColor;
         settingsBG.remove();
     })
 
