@@ -18,6 +18,7 @@ export function startCaptainRoute(introElements) {
     background.style.backgroundImage = "url('img/potentialBGs/Bridge.jpg')";
 
     const storyText = document.createElement("p");
+    storyText.id = "captain-text";
     const feedback = document.createElement("p");
     const choices = document.createElement("div");
     choices.id = "captain-choices";

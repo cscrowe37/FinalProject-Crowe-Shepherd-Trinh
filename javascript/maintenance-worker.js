@@ -182,6 +182,7 @@ function nextScene(line = '') {
     }
     else{
         Narration(playerSettings.name + ": " + line);
+
     }
 }
 

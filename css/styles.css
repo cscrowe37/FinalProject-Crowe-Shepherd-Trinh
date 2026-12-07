@@ -26,15 +26,26 @@ this is for going behind text so it can be seen with white/light backgrounds
 
 #ghost {
     display: block;
-    margin-left: auto;
-    margin-right: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 #story-button-1{
     display: block;
-    margin-left: auto;
-    margin-right: auto;
-    font-size: 20px;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 100px;
+}
+
+#reload{
+    display: block;
+    position: fixed;
+    top: 15px;
+    left: 30px;
+
 }
 
 #maintenance-worker-btn{
@@ -70,6 +81,46 @@ this is for going behind text so it can be seen with white/light backgrounds
     text-align: center;
 }
 
+#captain-text{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+#passenger-text{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+
+}
+
+#pos-btn-cont{
+    display: flex;
+    position: fixed;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 15px;
+    z-index: 100;
+}
+
+#captain-choices{
+    display: flex;
+    position: fixed;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 15px;
+    z-index: 100;
+}
 
 [hidden] {
     display: non !important;
@@ -86,10 +137,11 @@ this is for going behind text so it can be seen with white/light backgrounds
 
 
 #next {
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 75px;
+    position: fixed;
+    bottom: 15px;
+    right: 40px;
+    font-size: 20px;
+    z-index: 10;
 }
 
 

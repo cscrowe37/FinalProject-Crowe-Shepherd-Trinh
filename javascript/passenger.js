@@ -32,7 +32,7 @@ let current_line = 0;
 
 //////restart button
  let reloadBTN = document.createElement("button");
-reloadBTN.innerHTML="restart";
+reloadBTN.innerHTML="Restart";
 reloadBTN.id="reload";
 reloadBTN.addEventListener("click",function(event){
     window.location.reload();
@@ -167,9 +167,9 @@ function nextScene(line='',scene = '_'){
 function endGame(){
     Narration("Thank you for playing, try one of the other paths!");
     nextBTN.hidden = true;
-    reloadBTN.style.position = "fixed";
-    reloadBTN.style.right = "50%";
-    reloadBTN.style.bottom = "30%";
+    //reloadBTN.style.position = "fixed";
+    //reloadBTN.style.right = "50%";
+    //reloadBTN.style.bottom = "30%";
 }
 
 function hideChoices(){

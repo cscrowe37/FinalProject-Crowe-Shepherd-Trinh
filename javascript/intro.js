@@ -100,6 +100,12 @@ possessBTN.addEventListener("click", function (event) {
     possessBTN.hidden = true;
     possessBTN.style.display = "none";
 
+
+    let possessBTNcontainer = document.createElement("div");
+    possessBTNcontainer.id = "pos-btn-cont";
+    bg.appendChild(possessBTNcontainer);
+
+
     let maintenance_worker = document.createElement("button");
     maintenance_worker.innerHTML = "Maintenance Worker";
     maintenance_worker.id = "maintenance-worker-btn";
@@ -116,9 +122,9 @@ possessBTN.addEventListener("click", function (event) {
     introElements.push(maintenance_worker);
 
 
-    bg.appendChild(captain);
-    bg.appendChild(passenger);
-    bg.appendChild(maintenance_worker);
+    possessBTNcontainer.appendChild(captain);
+    possessBTNcontainer.appendChild(passenger);
+    possessBTNcontainer.appendChild(maintenance_worker);
 
     captain.addEventListener("click", function (event) {
         startCaptainRoute(introElements);
