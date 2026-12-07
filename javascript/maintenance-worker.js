@@ -19,26 +19,26 @@ let panelPrompt = new Array("Okay, let's take a look at this panel",
 let leavePrompt = new Array("Alright, I've entered the cooridoor",
     "Oh, the lightbulb ahead looks likes its broken",
     "It's pretty close to the main control room and could be causing some issues");
-let talkPrompt = new Array("You talk to another Maintenance Worker",
-    "Ghost: Have you heard about what's causing the ship to crash?",
+let talkPrompt = new Array("I talk to another Maintenance Worker",
+    "Have you heard about what's causing the ship to crash?",
     "Worker: It's something in the main control room",
     "Worker: I heard there's a critical failure that needs fixing",
-    "Ghost: Do you know how to fix it?",
+    "Do you know how to fix it?",
     "Worker: I'm not sure, but I know you'll need the code to access the terminal",
-    "Ghost: Do you know the code?",
+    "Do you know the code?",
     "Worker: Shouldn't you already know it? eh, whatever its 6843",
-    "Ghost: Thanks, I better get going.");
+    "Thanks, I better get going.");
 let panelLeftPrompt = new Array("There doesn't appear to be anything over here");
 let panelAheadPrompt = new Array("It looks like there's a light out up ahead.",
     "It's pretty close to the main control room",
     "Maybe that's whats causing the ship to crash.");
 let panelRightPrompt = new Array("Nothing over here.");
-let brokenLightPrompt = new Array("You fixed the broken lightbulb", "It doesn't appear to have fixed the ship", "There must be something broken somewhere else", "The main control room maybe?");
+let brokenLightPrompt = new Array("I fixed the broken lightbulb", "It doesn't appear to have fixed the ship", "There must be something broken somewhere else", "The main control room maybe?");
 let finishedPanelPrompt = new Array("That doesn't appear to have fixed the ship",
     "There must be something else that needs fixed",
     " I should keep looking");
 let emptyPrompt = new Array("");
-let finishedLightbulbPrompt = new Array("You make it to the control room",
+let finishedLightbulbPrompt = new Array("I made it to the control room",
     "Things are looking dire");
 let controlRoomPrompt = new Array("I've made it to the main control room, I need to enter the code to access the Main Terminal", "");
 
@@ -177,8 +177,12 @@ function Narration(line) {
 // updates line:
 function nextScene(line = '') {
     // Narration
-
-    Narration(line);
+    if (line.startsWith("Worker: ")){
+        Narration(line);
+    }
+    else{
+        Narration(playerSettings.name + ": " + line);
+    }
 }
 
 // used to create a new button
