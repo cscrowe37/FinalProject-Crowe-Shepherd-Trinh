@@ -1,13 +1,9 @@
 // passenger branch
 import { playerSettings } from './game-state.js';
 import { ShipRoom } from './game-state.js';
-
 let room = new ShipRoom();
-const JSONCurrentState = '';
 const objCurrentState = {current_line:0,current_script:0,current_BG:"url('img/potentialBGs/Quarters.jpg')",current_buttons:{}};
-let ghost = document.getElementById("ghost");
 let nextBTN = document.getElementById("next");
-let hasbag = false;
 //dialog passenger trees
 let script1 = new Array ("You've possessed a random passenger","What should you do to save this person?");
 let path1 = new Array("You pickup the only bag you can find and put it on the bed","There is a code on the bag");
@@ -59,17 +55,7 @@ nextBTN.hidden = false;
 
 
 // change background
-//bg.style.backgroundImage = "url('img/potentialBGs/Quarters.jpg')";//this is a comment becasue github hates me in perticual
 room.moveRooms("quarters");
-
-// write your branch code here:
-
-// moves next button to bottom right side bottom 3rd
-//nextBTN.style.position = "fixed";
-//nextBTN.style.bottom = "30%";
-//nextBTN.style.right = "40px";
-//nextBTN.style.fontSize = "20px";
-
 
 //makes pasenger text element
 let passengerText = document.createElement("p");
@@ -155,8 +141,7 @@ function Narration(line){
     passengerText.innerHTML = line;
 }
 
-//updates line, updates background: keeps current background if none called, moves ghost if needed
-//this needs to be updated to line holds previous value
+//updates line, and background if called
 function nextScene(line='',scene = '_'){
     //Narration
     Narration(line);
@@ -171,9 +156,6 @@ function nextScene(line='',scene = '_'){
 function endGame(){
     Narration("Thank you for playing, try one of the other paths!");
     nextBTN.hidden = true;
-    //reloadBTN.style.position = "fixed";
-    //reloadBTN.style.right = "50%";
-    //reloadBTN.style.bottom = "30%";
 }
 
 function hideChoices(){
@@ -281,7 +263,7 @@ function addNewOption(BTNname, BTNid, prompt, onClickAction,background='_') {
 
 
 
-
+//makes each path3 choices
 function path3Choices(){
     addNewOption("Stairs","stairs",6,path3Firestart);
     addNewOption("Escape pods","escapepods",7,path3EscapePodstart,"url(img/potentialBGs/Hangar.png)");
