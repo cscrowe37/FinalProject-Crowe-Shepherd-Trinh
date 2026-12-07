@@ -1,4 +1,7 @@
 import { playerSettings } from "./game-state.js";
+import { ShipRoom } from "./game-state.js";
+
+let room = new ShipRoom();
 
 export function startCaptainRoute(introElements) {
     const background = document.getElementById("bg");
@@ -15,7 +18,8 @@ export function startCaptainRoute(introElements) {
 
     //show next button
     nextButton.hidden = false;
-    background.style.backgroundImage = "url('img/potentialBGs/Bridge.jpg')";
+    //background.style.backgroundImage = "url('img/potentialBGs/Bridge.jpg')";
+    room.moveRooms("bridge");
 
     const storyText = document.createElement("p");
     storyText.id = "captain-text";

@@ -1,5 +1,8 @@
 // passenger branch
 import { playerSettings } from './game-state.js';
+import { ShipRoom } from './game-state.js';
+
+let room = new ShipRoom();
 const JSONCurrentState = '';
 const objCurrentState = {current_line:0,current_script:0,current_BG:"url('img/potentialBGs/Quarters.jpg')",current_buttons:{}};
 let ghost = document.getElementById("ghost");
@@ -56,7 +59,8 @@ nextBTN.hidden = false;
 
 
 // change background
-bg.style.backgroundImage = "url('img/potentialBGs/Quarters.jpg')";//this is a comment becasue github hates me in perticual
+//bg.style.backgroundImage = "url('img/potentialBGs/Quarters.jpg')";//this is a comment becasue github hates me in perticual
+room.moveRooms("quarters");
 
 // write your branch code here:
 

@@ -33,6 +33,9 @@ export class ShipRoom {
         else if (roomName == "quarters") {
             bg.style.backgroundImage = "url('img/potentialBGs/Quarters.jpg')"
         }
+        else if (roomName == "bridge"){
+            bg.style.backgroundImage = "url('img/potentialBGs/Bridge.jpg')"
+        }
     }
 }
 

@@ -9,15 +9,15 @@ let ghost = document.getElementById("ghost");
 let nextBTN = document.getElementById("next");
 
 // dialog tree - all arrays with dialogue
-let introPrompt = new Array("I've possessed the maintenance worker. I wonder if theres something I can fix?",
-    "That panel over there looks likes its broken, could that be what's causing the ship to crash?",
+let introPrompt = new Array("I've possessed the maintenance worker. I wonder if there's something I can fix?",
+    "That panel over there looks likes it's broken, could that be what's causing the ship to crash?",
     "There is also a door leading into the hallway, maybe there's a bigger issue out there.",
     "Or maybe I could talk to the other maintenance worker over there to get a clue");
 let panelPrompt = new Array("Okay, let's take a look at this panel",
     "Oh, I think I get it, these symbols are supposed to match, but it looks like they got misaligned",
     "I just need to realign them");
-let leavePrompt = new Array("Alright, I've entered the cooridoor",
-    "Oh, the lightbulb ahead looks likes its broken",
+let leavePrompt = new Array("Alright, I've entered the corridor",
+    "Oh, the lightbulb ahead looks likes it's broken",
     "It's pretty close to the main control room and could be causing some issues");
 let talkPrompt = new Array("I talk to another Maintenance Worker",
     "Have you heard about what's causing the ship to crash?",
@@ -26,7 +26,7 @@ let talkPrompt = new Array("I talk to another Maintenance Worker",
     "Do you know how to fix it?",
     "Worker: I'm not sure, but I know you'll need the code to access the terminal",
     "Do you know the code?",
-    "Worker: Shouldn't you already know it? eh, whatever its 6843",
+    "Worker: Shouldn't you already know it? eh, whatever it's 6843",
     "Thanks, I better get going.");
 let panelLeftPrompt = new Array("There doesn't appear to be anything over here");
 let panelAheadPrompt = new Array("It looks like there's a light out up ahead.",
@@ -36,7 +36,7 @@ let panelRightPrompt = new Array("Nothing over here.");
 let brokenLightPrompt = new Array("I fixed the broken lightbulb", "It doesn't appear to have fixed the ship", "There must be something broken somewhere else", "The main control room maybe?");
 let finishedPanelPrompt = new Array("That doesn't appear to have fixed the ship",
     "There must be something else that needs fixed",
-    " I should keep looking");
+    "I should keep looking");
 let emptyPrompt = new Array("");
 let finishedLightbulbPrompt = new Array("I made it to the control room",
     "Things are looking dire");
@@ -52,10 +52,9 @@ let btns = [];
 
 // state flags
 let endOfRoute = false;
-
 let endOfDialogue = null;
 
-let room = new ShipRoom();
+let room = new ShipRoom(); // ship room object - imported from game-state
 
 class ShipPuzzle {
     constructor(name, solved = false){
@@ -63,7 +62,7 @@ class ShipPuzzle {
         this.solved = solved;
     }
 
-    startPuzzle(){
+    startPuzzle(){ // determines which puzzle to start based on it's name, then starts the corresponding puzzle
         switch (this.name){
             case "panel-puzzle":
                 PanelPuzzle();
@@ -86,6 +85,7 @@ class ShipPuzzle {
     }
 }
 
+// ship puzzle objects - one for each puzzle
 let panel = new ShipPuzzle("panel-puzzle");
 let lightbulb = new ShipPuzzle("lightbulb-puzzle");
 let controlAccess = new ShipPuzzle("control-access");
@@ -153,16 +153,17 @@ export function startMaintenanceRoute(introElements) {
             shipCrash();
         }
         else if (endOfDialogue) {
-            hideNextBTN();
-            endOfDialogue()
-            endOfDialogue = null;
+            // empty dialogue is an empty variable UNTIL something gets assigned to it. Whenever a function gets assigned to it, it then runs that function once the dialogue has finished.
+            hideNextBTN(); // hides the next btn when dialogue finishes
+            endOfDialogue() // calls function assigned to endOfDialogue
+            endOfDialogue = null; // reassigns it to null after running it
         }
     })
 
 
 }
 
-function hideNextBTN(){
+function hideNextBTN(){ // hides the next button
     nextBTN.style.display = "none";
 
 }
@@ -266,15 +267,16 @@ function PanelPuzzle() {
     let buttonsRow = document.createElement("div"); // div to hold and format the row of puzzle buttons
     buttonsRow.style.cssText = "display: flex; justify-content: center; gap: 15px; margin: 20px 0;";
 
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 3; i++) { // loops three times (to create 3 buttons for the puzzle)
         let panelPuzzleBTN = document.createElement("button");
-        panelPuzzleBTN.innerHTML = icons[buttonStates[i]];
+        panelPuzzleBTN.innerHTML = icons[buttonStates[i]]; // give each button an icon
 
         panelPuzzleBTN.style.cssText = "width: 100px; height: 100px; font-size: 28px; background: #1e293b; border: 2px solid #64748b; border-radius: 6px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;";
 
         buttonsRow.appendChild(panelPuzzleBTN);
 
         panelPuzzleBTN.addEventListener("click", function () {
+            // when a button is clicked it cycles through each of the icons/states
             buttonStates[i] = buttonStates[i] + 1;
             if (buttonStates[i] >= icons.length) {
                 buttonStates[i] = 0;
@@ -282,16 +284,16 @@ function PanelPuzzle() {
             let currentIcon = icons[buttonStates[i]];
             panelPuzzleBTN.innerHTML = currentIcon;
 
-            if (currentIcon == targetIcon) {
+            if (currentIcon == targetIcon) { // if it cycles to the correct icon
                 panelPuzzleBTN.style.borderColor = "#22c55e"
                 panelPuzzleBTN.style.background = "#14532d"
             }
-            else {
+            else { // if it is not displaying the correct icon
                 panelPuzzleBTN.style.borderColor = "#64748b"
                 panelPuzzleBTN.style.background = "#1e293b"
             }
 
-            CheckForMatch();
+            CheckForMatch(); // checks that all of the buttons match
         })
     }
 
@@ -299,38 +301,38 @@ function PanelPuzzle() {
     bg.appendChild(panelPuzzleBG);
 
     function CheckForMatch() {
-        let allIconsMatched = true;
+        let allIconsMatched = true; // all are matched by default ... 
         for (let i = 0; i < buttonStates.length; i++) {
-            if (icons[buttonStates[i]] != targetIcon) {
+            if (icons[buttonStates[i]] != targetIcon) { // ... and if one is found that DOESN'T match, it gets set to false
                 allIconsMatched = false;
             }
         }
 
-        if (allIconsMatched) {
+        if (allIconsMatched) { // if they all match, puzzle is ended with a slight pause
             setTimeout(function () {
                 panelPuzzleBG.remove();
                 panel.puzzleSolved(panelSuccess);
-            }, 1500);
+            }, 750);
         }
     }
 
     function panelSuccess() {
         Narration("The panel clicks into place.")
-        addNewOption("Look around", 'leave-btn', 8);
+        addNewOption("Look around", 'leave-btn', 8); // story continues
 
-        endOfRoute = true;
-        ghost.style.display = "block";
-        hideNextBTN();
+        endOfRoute = true; // marks the end of this route
+        ghost.style.display = "block"; // brings back the ghost
+        hideNextBTN(); // hides next button
     }
 }
 
 // attached to: leave room btn
 function LeaveRoom() {
     hidePathButtons(); // hides other buttons
-    room.moveRooms("corridor");
-    endOfDialogue = function () {
+    room.moveRooms("corridor"); // changes background img
+    endOfDialogue = function () { // called once the player gets to the end of the current dialogue array
         addNewOption("Look to The Left", "look-left", 4, hideNextBTN);
-        addNewOption("Look Ahead", "look-ahead", 5, brokenLightbulb);
+        addNewOption("Look Ahead", "look-ahead", 5, brokenLightbulb); // progresses story
         addNewOption("Look to The Right", "look-right", 6, hideNextBTN);
     }
 
@@ -341,30 +343,36 @@ function LeaveRoom() {
 // attached to: talk to maintenance worker btn
 function TalkToOther() {
     hidePathButtons(); // hides other buttons
-    endOfDialogue = function () {
+    endOfDialogue = function () { // called once the player gets to the end of the current dialogue array
         addNewOption("Go To Main Control Room", "main-control-room", 11, function(){
-            controlAccess.startPuzzle();
+            controlAccess.startPuzzle(); // starts the puzzle
         });
     }
 }
 
 function ControlRoomAccess() {
-    room.moveRooms("engine-red");
-    ghost.style.display = "none";
-    hideNextBTN();
+    // control room access puzzle
+    // requires the player to input a code found earlier in the route (code: 6843)
+    room.moveRooms("engine-red"); // changes background img
+    ghost.style.display = "none"; // hide ghost
+    hideNextBTN();// hides next btn
 
+    // puzzle background
     let accessBox = document.createElement("div");
     accessBox.id = "access-puzzle-box";
     accessBox.style.cssText = "background: rgba(15, 23, 42, 0.95); border: 2px solid #38bdf8; padding: 20px; border-radius: 8px; color: white; text-align: center; max-width: 450px; margin: 20px auto;";
 
+    // puzzle title
     let titleText = document.createElement("h3");
     titleText.textContent = "Main Terminal - Security Clearance";
     accessBox.appendChild(titleText);
 
+    // puzzle instructions
     let instructionsText = document.createElement("p");
     instructionsText.innerHTML = "Enter the 4-digit security code."
     accessBox.appendChild(instructionsText);
 
+    // code input field
     let codeInput = document.createElement("input");
     codeInput.type = "text";
     codeInput.id = "main-control-code";
@@ -372,13 +380,14 @@ function ControlRoomAccess() {
     codeInput.style.cssText = "padding: 8px; font-size: 16px; margin-right: 10px; border-radius: 4px; border: 1px solid #64748b; background: #1e293b; color: white; width: 150px;";
     accessBox.appendChild(codeInput);
 
-
+    // code submit button
     let codeSubmit = document.createElement("button");
     codeSubmit.id = "submit-code";
     codeSubmit.innerHTML = "Submit Code";
     codeSubmit.style.cssText = "padding: 8px 16px; font-size: 16px; background: #22c55e; color: white; border: none; border-radius: 4px; cursor: pointer;";
     accessBox.appendChild(codeSubmit);
 
+    // feedback after the player tries to submit something
     let inputFeedback = document.createElement("p");
     inputFeedback.style.fontSize = "14px";
     inputFeedback.style.marginTop = "15px";
@@ -386,77 +395,89 @@ function ControlRoomAccess() {
 
     bg.appendChild(accessBox)
 
-    codeSubmit.addEventListener("click", function (event) {
+    codeSubmit.addEventListener("click", function (event) { // when the submit button is clicked ... 
         event.preventDefault();
 
-        if (codeInput.value == "6843") {
-            ghost.style.display = "block";
-            accessBox.remove();
+        if (codeInput.value == "6843") { // if input was correct
+            ghost.style.display = "block"; // brings back the ghost
+            accessBox.remove(); // removes puzzle
             controlAccess.puzzleSolved(function(){
-                controlRoom.startPuzzle()});
+                controlRoom.startPuzzle()}); // starts the next puzzle: control room puzzle
         }
-        else {
-            inputFeedback.style.color = "#ef4444";
-            inputFeedback.innerHTML = "Invalid Code. Access Denied.";
+        else { // if the input was incorrect
+            inputFeedback.style.color = "#ef4444"; // feedback text turns red
+            inputFeedback.innerHTML = "Invalid Code. Access Denied."; // feedback tells them their input was incorrect
         }
     })
 }
 
 function ControlRoomPuzzle() {
-    hidePathButtons();
-    ghost.style.display = "none";
+    // control room puzzle
+    // asks the player to unscramble a word (word: stabilize)
+    hidePathButtons(); // hides buttons
+    ghost.style.display = "none"; // hides ghost
 
+    // puzzle background
     let controlRoomBG = document.createElement("div");
     controlRoomBG.id = "control-puzzle-bg";
     controlRoomBG.style.cssText = "background: rgba(15, 23, 42, 0.95); border: 2px solid #38bdf8; padding: 20px; border-radius: 8px; color: white; text-align: center; max-width: 450px; margin: 20px auto;";
     bg.appendChild(controlRoomBG);
 
+    // puzzle title
     let puzzleTitle = document.createElement("h3");
     puzzleTitle.innerHTML = "Main Terminal";
     controlRoomBG.appendChild(puzzleTitle);
 
+    // puzzle instructions container
     let instructionsContainer = document.createElement("div");
     instructionsContainer.style.cssText = "display: flex; justify-content: center; gap: 15px";
     controlRoomBG.appendChild(instructionsContainer);
 
+    // puzzle elements container
     let puzzleRow = document.createElement("div");
     puzzleRow.style.cssText = "display:flex; justify-content: center; align-items: center; gap: 15px; margin-top: 15px";
     controlRoomBG.appendChild(puzzleRow);
 
+    // puzzle instructions
     let instructionsText = document.createElement("p");
-    instructionsText.innerHTML = "Unscramble the word to stabilize the ship's reactors"
+    instructionsText.innerHTML = "Unscramble the word to fix the main core!"
     instructionsContainer.appendChild(instructionsText);
 
+    // puzzle text
     let puzzleText = document.createElement("p");
     puzzleText.innerHTML = "Scrambled:"
     puzzleText.style.fontWeight = "bold";
     puzzleRow.appendChild(puzzleText);
 
+    // scrambled word text
     let scrambledWord = document.createElement("p");
     scrambledWord.innerHTML = "I T S E L A B A Z";
     scrambledWord.style.cssText = "color: #38bdf8; font-size: 20px; letter-spacing: 2px";
     puzzleRow.appendChild(scrambledWord);
 
+    // puzzle input field
     let puzzleInput = document.createElement("input");
     puzzleInput.type = "text";
     puzzleInput.placeholder = "Type the unscrambled word...";
     puzzleInput.style.cssText = "padding: 8px; font-size: 16px; margin-right: 10px; border-radius: 4px; border: 1px solid #64748b; background: #1e293b; color: white;";
     controlRoomBG.appendChild(puzzleInput);
 
+    // puzzle submit btn
     let submitBTN = document.createElement("button");
     submitBTN.innerHTML = "Execute";
     submitBTN.style.cssText = "padding: 8px 16px; font-size: 16px; background: #22c55e; color: white; border: none; border-radius: 4px; cursor: pointer;";
     controlRoomBG.appendChild(submitBTN);
 
+    // puzzle feedback after submission
     let inputFeedback = document.createElement("p");
     inputFeedback.style.fontSize = "14px";
     inputFeedback.style.marginTop = "15px";
     controlRoomBG.appendChild(inputFeedback);
 
-    submitBTN.addEventListener("click", function () {
+    submitBTN.addEventListener("click", function () { // when the submit button is pressed...
         let userGuess = puzzleInput.value.toUpperCase();
 
-        if (userGuess == "STABILIZE") {
+        if (userGuess == "STABILIZE") { // checks if the correct work has been submitted; if it has ... 
             inputFeedback.style.color = "#22c55e";
             inputFeedback.innerHTML = "The main core has been repaired."
 
@@ -467,29 +488,31 @@ function ControlRoomPuzzle() {
             submitBTN.style.display = "none";
 
 
-            setTimeout(function () {
+            setTimeout(function () { // removed puzzle with a pause
                 controlRoomBG.remove();
                 controlRoom.puzzleSolved(controlRoomSuccess);
             }, 1500);
         }
-        else {
+        else { // if it hasn't ... 
             inputFeedback.style.color = "#ef4444";
-            inputFeedback.innerHTML = "Incorrect: Try Again."
+            inputFeedback.innerHTML = "Incorrect: Try Again." // gives feedback that input was incorrect
         }
     })
 
 
-    function controlRoomSuccess() {
-        ghost.style.display = "block";
-        room.moveRooms("engine-blue");
-        Narration("The main terminal turns blue. You've successfully stabilized the ship just in time!");
-        endOfRoute = true;
+    function controlRoomSuccess() { // if the player completes the control room puzzle ... 
+        ghost.style.display = "block"; // brings back ghost
+        room.moveRooms("engine-blue"); // changes background img
+        Narration("The main terminal turns blue. You've successfully stabilized the ship just in time!"); // tells they fixed the ship
+        endOfRoute = true; // marks as the end of the route
 
+        // victory text - this is the winning route
         let victoryText = document.createElement("h2");
         victoryText.textContent = "YOU WIN! SHIP SAVED!";
         victoryText.style.cssText = "position: fixed; top: 15%; left: 50%; transform: translateX(-50%); font-size: 36px; color: #22c55e; text-shadow: 0 0 10px rgba(34, 197, 94, 0.5); z-index: 100; text-align: center;";
         bg.appendChild(victoryText);
 
+        // container for formatting buttons
         let btnContainer = document.getElementById("options-container");
         if (!btnContainer) {
             btnContainer = document.createElement("div");
@@ -498,6 +521,8 @@ function ControlRoomPuzzle() {
             bg.appendChild(btnContainer);
         }
 
+        
+        // play again button
         let playAgain = document.createElement("button");
         playAgain.innerHTML = "Play Again?";
         playAgain.style.fontSize = "20px";
@@ -510,40 +535,42 @@ function ControlRoomPuzzle() {
 
 
 function brokenLightbulb() {
-    hidePathButtons();
-    endOfDialogue = function () {
-        addNewOption("Go to Broken Lightbulb", "broken-lightbulb", 7, function(){
-            lightbulb.startPuzzle();
+    hidePathButtons(); // hides other buttons
+    endOfDialogue = function () { // called once the player gets to the end of the current dialogue array
+        addNewOption("Go to Broken Lightbulb", "broken-lightbulb", 9, function(){
+            lightbulb.startPuzzle(); // starts lightbulb puzzle
         });
     }
 
 }
 
-let lightbulbSolved = false;
 let activeKeyListener = null;
 
 function lightbulbPuzzle() {
-    hidePathButtons();
-    hideNextBTN();
-    ghost.style.display = "none";
+    hidePathButtons(); // hides other buttons
+    hideNextBTN(); // hides next button
+    ghost.style.display = "none"; // hide the ghost
 
-    let switches = [false, false, true];
-    let correctSwitches = [true, false, false];
+    let switches = [false, false, true]; // starting switch positions
+    let correctSwitches = [true, false, false]; // correct switch positions ( to win puzzle )
 
+    // puzzle background
     let lightswitchBG = document.createElement("div");
     lightswitchBG.id = "lightswitch-bg";
     lightswitchBG.style.cssText = "background: rgba(15, 23, 42, 0.95); border: 2px solid #38bdf8; padding: 20px; border-radius: 8px; color: white; text-align: center; max-width: 450px; margin: 20px auto;";
     bg.appendChild(lightswitchBG);
 
-
+    // puzzle title
     let puzzleTitle = document.createElement("h3");
     puzzleTitle.innerHTML = "Corridor Breaker Box";
     lightswitchBG.appendChild(puzzleTitle);
 
+    // puzzle instructions background / container
     let instructionsBG = document.createElement("div");
     instructionsBG.id = "instructions-bg";
     lightswitchBG.appendChild(instructionsBG);
 
+    // puzzle instructions
     let instructionsText1 = document.createElement("p");
     instructionsText1.innerHTML = "Press Keys [1], [2], and [3] to toggle switches";
     let instructionsText2 = document.createElement("p");
@@ -551,21 +578,24 @@ function lightbulbPuzzle() {
     instructionsBG.appendChild(instructionsText1);
     instructionsBG.appendChild(instructionsText2);
 
+    // container for the switches
     let switchesRow = document.createElement("div");
     switchesRow.style.cssText = "display: flex; justify-content: center; gap: 15px; margin: 20px 0;";
 
     let switchesBoxes = [];
 
-    for (let i = 0; i < 3; i++) {
-        let box = document.createElement("div");
+    for (let i = 0; i < 3; i++) { // loops 3 times (to create 3 switches)
+        let box = document.createElement("div"); // container for switch
         box.style.cssText = "width: 80px; height: 90px; background: #1e293b; border: 2px solid #64748b; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: monospace;";
 
+        // label of switch
         let boxLabel = document.createElement("span");
         boxLabel.innerHTML = "Breaker " + (i + 1);
         boxLabel.style.fontSize = "12px";
         boxLabel.style.marginBottom = "5px";
         box.appendChild(boxLabel);
 
+        // switch indicator (ON or OFF)
         let switchIndicator = document.createElement("span");
         switchIndicator.id = "switch-indicator-" + i;
         switchIndicator.innerHTML = switches[i] ? "ON" : "OFF";
@@ -579,13 +609,14 @@ function lightbulbPuzzle() {
 
     lightswitchBG.appendChild(switchesRow);
 
+    // puzzle feedback
     let feedback = document.createElement("p");
     feedback.id = "puzzle-feedback";
     feedback.style.fontSize = "14px";
     feedback.style.color = "#94a3b8";
     lightswitchBG.appendChild(feedback);
 
-    function UpdateSwitches() {
+    function UpdateSwitches() { // called when player presses [1], [2], or [3]; visually updates the switches
         for (let i = 0; i < 3; i++) {
             let tempSwitch = switchesBoxes[i];
             tempSwitch.switchIndicator.innerHTML = switches[i] ? "ON" : "OFF";
@@ -595,40 +626,40 @@ function lightbulbPuzzle() {
     }
 
 
-    activeKeyListener = function (event) {
-        if (event.key == "1") {
+    activeKeyListener = function (event) { // keydown listener
+        if (event.key == "1") { // changes position of switch 1 
             switches[0] = !switches[0];
             UpdateSwitches();
         }
-        else if (event.key == "2") {
+        else if (event.key == "2") { // changes position of switch 2
             switches[1] = !switches[1];
             UpdateSwitches();
         }
-        else if (event.key == "3") {
+        else if (event.key == "3") { // changes position of switch 3 
             switches[2] = !switches[2];
             UpdateSwitches();
         }
-        else if (event.key == "Enter") {
+        else if (event.key == "Enter") { // if enter key is pressed
+            // checks if the puzzle has been successfully completed
             let switchesSolved = false;
-            if (switches[0] == correctSwitches[0] && switches[1] == correctSwitches[1] && switches[2] == correctSwitches[2]) {
+            if (switches[0] == correctSwitches[0] && switches[1] == correctSwitches[1] && switches[2] == correctSwitches[2]) { // if all the switches match the correct switch positions
                 switchesSolved = true;
             }
 
             if (switchesSolved) {
-                lightbulbSolved = true;
                 feedback.style.color = "#22c55e";
                 feedback.innerHTML = "The lightswitch has been fixed."
 
                 document.removeEventListener("keydown", activeKeyListener);
 
-                setTimeout(function () {
+                setTimeout(function () { // removes puzzle with a small delay
                     lightswitchBG.remove();
                     lightbulb.puzzleSolved(lightbulbSuccess);
                 }, 1500)
             }
             else {
                 feedback.style.color = "#ef4444";
-                feedback.innerHTML = "Incorrect breaker combination! Try again!";
+                feedback.innerHTML = "Incorrect breaker combination! Try again!"; //  gives feeback that the attempt was unsuccessful
             }
 
 
@@ -637,28 +668,27 @@ function lightbulbPuzzle() {
 
 
     function lightbulbSuccess() {
-        //Narration("The corridor light hums back to life. You can clearly see the secure pathway leading toward the main control room now.");
-        nextBTN.style.display = "block";
-        ghost.style.display = "block";
+        nextBTN.style.display = "block"; // brings back next button
+        ghost.style.display = "block"; // bring back ghost
 
-        endOfDialogue = function () {
+        endOfDialogue = function () { // called once the player gets to the end of the current dialogue array
             addNewOption("Head to Main Control Room", "control-room-btn", 10, goToControlRoom);
         }
 
     }
 
-    document.addEventListener("keydown", activeKeyListener);
+    document.addEventListener("keydown", activeKeyListener); // starts keydown listener
 }
 
 function goToControlRoom() {
-    room.moveRooms("engine-red");
-    endOfRoute = true;
+    room.moveRooms("engine-red"); // changes background img
+    endOfRoute = true; // indicates end of the route
 }
 
 
-function shipCrash() {
+function shipCrash() {// called at the end of a losing route
     Narration("You ran out of time and the ship crashed. Maybe there's another way?");
-    hideNextBTN();
+    hideNextBTN(); // hides next btn
     let btnContainer = document.getElementById("options-container");
     if (!btnContainer) {
         btnContainer = document.createElement("div");
